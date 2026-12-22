@@ -1,0 +1,34 @@
+name: 申请加入 PQC-Echip
+description: 申请成为 PQC-Echip 组织成员
+title: "[Join] 申请加入 PQC-Echip"
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎加入 PQC-Echip！
+        提交申请后，请等待管理员审核。
+        请勿填写手机号码、密码等隐私信息。
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: 开发方向
+      options:
+        - RTL 设计
+        - UVM 验证
+        - FPGA 开发
+        - ASIC 设计
+        - 软件开发
+        - 算法研究
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: introduction
+    attributes:
+      label: 简要介绍
+      placeholder: 请简要说明加入目的
+    validations:
+      required: true

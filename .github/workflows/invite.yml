@@ -1,0 +1,39 @@
+name: Invite PQC-Echip Member
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  invite:
+    if: >-
+      github.repository == 'PQC-Echip/Join' &&
+      github.event.label.name == 'approved' &&
+      github.actor == 'LZH-CHINA-1' &&
+      github.event.issue.state == 'open' &&
+      github.event.issue.user.type == 'User' &&
+      startsWith(github.event.issue.title, '[Join]')
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Invite member
+        env:
+          GH_TOKEN: ${{ secrets.ORG_INVITE_TOKEN }}
+          USER_ID: ${{ github.event.issue.user.id }}
+          USER_LOGIN: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+
+          echo "Inviting ${USER_LOGIN}"
+
+          gh api \
+            --method POST \
+            /orgs/PQC-Echip/invitations \
+            -F invitee_id="${USER_ID}" \
+            -f role=direct_member \
+            --silent
+
+          echo "Invitation sent successfully."

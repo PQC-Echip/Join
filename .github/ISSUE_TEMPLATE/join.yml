@@ -28,7 +28,8 @@ body:
   - type: textarea
     id: introduction
     attributes:
-      label: 简要介绍
-      placeholder: 请简要说明加入目的
+      label: 姓名
+      placeholder: 请填写本人真实姓名
+      description: 姓名将随申请公开显示
     validations:
       required: true
